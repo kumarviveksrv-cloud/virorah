@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://virorah.com/sitemap.xml
