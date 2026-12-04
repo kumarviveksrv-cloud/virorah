@@ -9,6 +9,8 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css"/>
 <script src="/vendor/three.r128.min.js"></script>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -255,7 +257,11 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
   .arc-row{grid-template-columns:repeat(3,1fr)}
   .about-wrap{grid-template-columns:1fr;gap:44px}
   .stats-row{grid-template-columns:repeat(2,1fr)}
-  #products,#humac,#philosophy,#manifesto,#about,#cta{padding-left:24px;padding-right:24px}
+  #products,#humac,#philosophy,#manifesto,#about,#cta,#suite-tree{padding-left:24px;padding-right:24px}
+  .tree-wrap{display:none}
+  .tree-mobile-list{display:flex !important}
+  .vscrub-panel{flex-direction:column}
+  #vantage-scrub-inner{padding:0 24px}
 }
 
 /* JARVIS EFFECTS */
@@ -362,6 +368,33 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 .suite-sep-line{flex:1;height:1px;background:var(--border)}
 .suite-sep-text{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;color:var(--faint);white-space:nowrap}
 .badge-flagship{background:rgba(99,102,241,.12);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
+
+/* SUITE TREE — self-drawing hierarchy diagram (#2) */
+#suite-tree{padding:100px 48px;max-width:1240px;margin:0 auto}
+.tree-wrap{position:relative;max-width:1100px;margin:0 auto;height:340px}
+.tree-node{position:absolute;opacity:0;transform:scale(.86);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);background:rgba(99,102,241,.05);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--fc);padding:0 14px}
+.tree-node.on{opacity:1;transform:scale(1)}
+.tree-node.root{font-weight:700;font-size:15px;color:var(--white);box-shadow:0 0 0 1px rgba(99,102,241,.3),0 0 40px rgba(99,102,241,.15)}
+.tree-node.mid{font-weight:700;font-size:14px}
+.tree-node.mid-i{color:#a5b4fc;border-color:rgba(99,102,241,.25)}
+.tree-node.mid-v{color:#c4b5fd;border-color:rgba(139,92,246,.25)}
+.tree-node.leaf{font-family:var(--fm);font-size:10.5px;letter-spacing:.03em;color:var(--dim);font-weight:500}
+.tree-line{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)}
+.tree-line.on{stroke-dashoffset:0}
+.tree-mobile-list{display:none;flex-direction:column;gap:12px;max-width:560px;margin:0 auto}
+.tree-mobile-branch{border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.tree-mobile-branch b{font-family:var(--fc);font-size:14px}
+.tree-mobile-branch .leaves{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+
+/* VANTAGE SCRUB — real GSAP ScrollTrigger pin+scrub panel (#3) */
+#vantage-scrub-inner{height:100vh;display:flex;align-items:center;justify-content:center;padding:0 48px}
+.vscrub-panel{display:flex;gap:0;background:rgba(99,102,241,.03);border:1px solid var(--border);border-radius:18px;overflow:hidden;min-height:320px}
+.vscrub-track{width:4px;background:rgba(99,102,241,.08);position:relative;flex-shrink:0}
+.vscrub-bar{position:absolute;bottom:0;left:0;width:100%;height:0%;background:linear-gradient(180deg,var(--ink),var(--violet))}
+.vscrub-body{flex:1;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.vantage-cap{opacity:.32;transition:opacity .35s}
+.vantage-cap.active{opacity:1}
+.vantage-cap-desc{font-size:13px;line-height:1.6;color:var(--dim);margin-top:6px;max-width:54ch}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -464,6 +497,70 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
       <a href="https://pms.virorah.com" target="_blank" class="c-cta c-cta-v" onclick="event.stopPropagation()">Enter Virorah PMS →</a>
     </div>
 
+  </div>
+</section>
+
+<section id="suite-tree">
+  <div class="sec-eyebrow" style="justify-content:center"><div class="eyebrow-rule"></div><span class="eyebrow-text">Inside The Suite</span></div>
+  <h2 class="sec-title" style="text-align:center">One company. <em>Two intelligence engines.</em></h2>
+  <div class="tree-wrap" id="tree-wrap">
+    <svg width="100%" height="340" viewBox="0 0 1100 330" style="position:absolute;top:0;left:0;overflow:visible">
+      <line class="tree-line" x1="550" y1="50" x2="275" y2="140" stroke="#6366f1" stroke-width="1.5"/>
+      <line class="tree-line" x1="550" y1="50" x2="825" y2="140" stroke="#8b5cf6" stroke-width="1.5"/>
+      <line class="tree-line" x1="275" y1="190" x2="105" y2="280" stroke="#6366f1" stroke-width="1.5"/>
+      <line class="tree-line" x1="275" y1="190" x2="275" y2="280" stroke="#6366f1" stroke-width="1.5"/>
+      <line class="tree-line" x1="275" y1="190" x2="445" y2="280" stroke="#6366f1" stroke-width="1.5"/>
+      <line class="tree-line" x1="825" y1="190" x2="655" y2="280" stroke="#8b5cf6" stroke-width="1.5"/>
+      <line class="tree-line" x1="825" y1="190" x2="825" y2="280" stroke="#8b5cf6" stroke-width="1.5"/>
+      <line class="tree-line" x1="825" y1="190" x2="995" y2="280" stroke="#8b5cf6" stroke-width="1.5"/>
+    </svg>
+    <div class="tree-node root" style="left:460px;top:0;width:180px;height:50px">VIRORAH</div>
+    <div class="tree-node mid mid-i" style="left:175px;top:140px;width:200px;height:50px">Vantage · HR Intelligence</div>
+    <div class="tree-node mid mid-v" style="left:725px;top:140px;width:200px;height:50px">PMS · Performance</div>
+    <div class="tree-node leaf" style="left:30px;top:280px;width:150px;height:44px">Employee Case Advisor</div>
+    <div class="tree-node leaf" style="left:200px;top:280px;width:150px;height:44px">Legal Guidance</div>
+    <div class="tree-node leaf" style="left:370px;top:280px;width:150px;height:44px">ARIA Intelligence</div>
+    <div class="tree-node leaf" style="left:580px;top:280px;width:150px;height:44px">FORGE Engine</div>
+    <div class="tree-node leaf" style="left:750px;top:280px;width:150px;height:44px">3D Talent Galaxy</div>
+    <div class="tree-node leaf" style="left:920px;top:280px;width:150px;height:44px">9-Box Intelligence</div>
+  </div>
+  <div class="tree-mobile-list">
+    <div class="tree-mobile-branch"><b style="color:#a5b4fc">Vantage · HR Intelligence</b><div class="leaves"><span class="chip chip-i">Employee Case Advisor</span><span class="chip chip-i">Legal Guidance</span><span class="chip chip-i">ARIA Intelligence</span></div></div>
+    <div class="tree-mobile-branch"><b style="color:#c4b5fd">PMS · Performance</b><div class="leaves"><span class="chip chip-v">FORGE Engine</span><span class="chip chip-v">3D Talent Galaxy</span><span class="chip chip-v">9-Box Intelligence</span></div></div>
+  </div>
+</section>
+
+<section id="vantage-scrub">
+  <div id="vantage-scrub-inner">
+    <div style="max-width:1000px;width:100%">
+      <div class="sec-eyebrow on" style="justify-content:center"><div class="eyebrow-rule"></div><span class="eyebrow-text">Vantage, In Practice</span></div>
+      <h2 class="sec-title on" style="text-align:center">Five capabilities. <em>One always-on advisor.</em></h2>
+      <div class="vscrub-panel">
+        <div class="vscrub-track"><div class="vscrub-bar" id="vscrub-bar"></div></div>
+        <div class="vscrub-body">
+          <div class="vantage-cap active" data-cap="0">
+            <span class="chip chip-i">Employee Case Advisor</span>
+            <p class="vantage-cap-desc">Walks you through terminations, PIPs and grievances with the next right step — not a policy PDF to search.</p>
+          </div>
+          <div class="vantage-cap" data-cap="1">
+            <span class="chip chip-i">Legal Guidance</span>
+            <p class="vantage-cap-desc">Labour law context for the decision in front of you, framed for the call you're about to make.</p>
+          </div>
+          <div class="vantage-cap" data-cap="2">
+            <span class="chip chip-i">ARIA Intelligence</span>
+            <p class="vantage-cap-desc">Your always-on second opinion, so the hard calls stop being yours to carry alone.</p>
+          </div>
+          <div class="vantage-cap" data-cap="3">
+            <span class="chip chip-i">Policy Advisor</span>
+            <p class="vantage-cap-desc">Checks your decision against your own policy before you make it, not after HR audit flags it.</p>
+          </div>
+          <div class="vantage-cap" data-cap="4">
+            <span class="chip chip-i">Financial Exposure</span>
+            <p class="vantage-cap-desc">Puts a rupee number on the risk before the boardroom asks for one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -782,6 +879,34 @@ document.querySelectorAll('.stat,.sec-eyebrow,.sec-title,.pc,.phil-q,.phil-body,
 // ── ARC ──
 var arcIO=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){document.querySelectorAll('.arc-item').forEach(function(item,i){setTimeout(function(){item.classList.add('on');var fill=item.querySelector('.arc-fill');var counter=item.querySelector('.arc-pct-num');var target=parseInt(counter.dataset.arcT);fill.style.strokeDashoffset=fill.dataset.offset;var s=null;(function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1600,1),e=1-Math.pow(1-p,3);counter.textContent=Math.round(e*target);if(p<1)requestAnimationFrame(step);else counter.textContent=target;})(performance.now());},i*140)});arcIO.disconnect()}})},{threshold:.2});
 var hs=document.querySelector('#humac');if(hs)arcIO.observe(hs);
+
+// ── SUITE TREE (self-drawing hierarchy) ──
+var treeIO=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var wrap=entry.target;var nodes=wrap.querySelectorAll('.tree-node');var lines=wrap.querySelectorAll('.tree-line');nodes[0].classList.add('on');setTimeout(function(){lines[0].classList.add('on');lines[1].classList.add('on');},200);setTimeout(function(){nodes[1].classList.add('on');nodes[2].classList.add('on');},500);setTimeout(function(){for(var i=2;i<8;i++)lines[i].classList.add('on');},750);setTimeout(function(){for(var i=3;i<9;i++)nodes[i].classList.add('on');},1050);treeIO.disconnect();}})},{threshold:.25});
+var treeWrap=document.getElementById('tree-wrap');if(treeWrap)treeIO.observe(treeWrap);
+
+// ── VANTAGE SCRUB (real GSAP ScrollTrigger pin + scrub) ──
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  (function(){
+    var section=document.getElementById('vantage-scrub');
+    var caps=document.querySelectorAll('.vantage-cap');
+    var bar=document.getElementById('vscrub-bar');
+    if(!section||!caps.length)return;
+    ScrollTrigger.create({
+      trigger:section,
+      start:'top top',
+      end:'+='+(caps.length*420),
+      pin:'#vantage-scrub-inner',
+      scrub:.6,
+      onUpdate:function(self){
+        var p=self.progress;
+        if(bar)bar.style.height=(p*100)+'%';
+        var idx=Math.min(caps.length-1,Math.floor(p*caps.length));
+        caps.forEach(function(cap,i){cap.classList.toggle('active',i===idx)});
+      }
+    });
+  })();
+}
 
 // ── STAT COUNTER ──
 var sIO=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var n=x.target.querySelector('.stat-n'),tgt=parseInt(n.dataset.t),s=null;(function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1700,1),ev=1-Math.pow(1-p,3);n.textContent=Math.round(ev*tgt);if(p<1)requestAnimationFrame(step);else n.textContent=tgt;})(performance.now());sIO.unobserve(x.target)}})},{threshold:.5});
