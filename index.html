@@ -57,13 +57,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 #humac-dial .hd-seg.l4{stroke:#7c3aed;color:#7c3aed}
 #humac-dial .hd-seg.l5{stroke:#c4b5fd;color:#c4b5fd}
 #humac-dial .hd-eyebrow{position:absolute;top:19%;left:0;right:0;text-align:center;font-family:var(--fm);font-size:9.5px;letter-spacing:.22em;color:var(--faint)}
-#humac-dial .hd-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#humac-dial .hd-l{font-family:var(--fm);font-size:11px;letter-spacing:.16em;color:#b197fc;margin-bottom:6px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
-#humac-dial .hd-l.on{opacity:1;transform:translateY(0)}
-#humac-dial .hd-num{font-family:var(--fs);font-weight:700;font-size:clamp(42px,5.6vw,60px);line-height:1;background:linear-gradient(135deg,#f4f3ff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;transition:opacity .3s}
-#humac-dial .hd-num.on{opacity:1}
-#humac-dial .hd-name{font-family:var(--fc);font-size:13px;font-weight:600;letter-spacing:.03em;color:rgba(244,243,255,.72);margin-top:6px;opacity:0;transform:translateY(6px);transition:opacity .3s .05s,transform .3s .05s}
-#humac-dial .hd-name.on{opacity:1;transform:translateY(0)}
+.hd-readout{position:relative;z-index:10;display:inline-flex;align-items:baseline;gap:10px;margin-top:28px;padding:9px 20px;background:rgba(10,8,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(99,102,241,.22);border-radius:100px;opacity:0;animation:up .7s 1.4s cubic-bezier(.22,1,.36,1) forwards}
+.hd-readout .hd-l{font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;color:#b197fc;opacity:0;transition:opacity .3s}
+.hd-readout .hd-l.on{opacity:1}
+.hd-readout .hd-num{font-family:var(--fs);font-weight:700;font-size:17px;background:linear-gradient(135deg,#f4f3ff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;transition:opacity .3s}
+.hd-readout .hd-num.on{opacity:1}
+.hd-readout .hd-name{font-family:var(--fc);font-size:12.5px;font-weight:600;color:rgba(244,243,255,.72);opacity:0;transition:opacity .3s}
+.hd-readout .hd-name.on{opacity:1}
 
 .hero-body{position:relative;z-index:10;text-align:center;max-width:760px;padding:0 24px}
 .hero-chip{position:absolute;top:90px;left:0;right:0;width:fit-content;margin:0 auto;z-index:10;display:inline-flex;align-items:center;gap:7px;padding:6px 18px;background:rgba(6,5,26,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(99,102,241,.22);border-radius:100px;font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;opacity:0;animation:up .8s .9s cubic-bezier(.22,1,.36,1) forwards}
@@ -456,11 +456,6 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
         <circle class="hd-seg l5" cx="200" cy="200" r="165" stroke-dasharray="100 937" stroke-dashoffset="-929"/>
       </g>
     </svg>
-    <div class="hd-center">
-      <span class="hd-l">L1</span>
-      <span class="hd-num">25<span style="font-size:.5em">%</span></span>
-      <span class="hd-name">Value Ledger</span>
-    </div>
   </div>
 
   <div class="hero-chip">
@@ -471,6 +466,11 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
   <div class="hero-body">
     <p class="hero-top">You carry the hard calls alone.</p>
     <h1 class="hero-bot">We built the software that changes that.</h1>
+    <div class="hd-readout">
+      <span class="hd-l">L1</span>
+      <span class="hd-num">25%</span>
+      <span class="hd-name">Value Ledger</span>
+    </div>
     <a href="#products" class="hero-scroll-cta">Explore our products <span class="hero-scroll-arrow">↓</span></a>
   </div>
   <div class="scroll-hint"><div class="scroll-wire"></div></div>
@@ -728,7 +728,8 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
   var hero=document.getElementById('hero');
   if(!dial||!hero)return;
   var segs=[].slice.call(dial.querySelectorAll('.hd-seg'));
-  var lEl=dial.querySelector('.hd-l'),numEl=dial.querySelector('.hd-num'),nameEl=dial.querySelector('.hd-name');
+  var readout=document.querySelector('.hd-readout');
+  var lEl=readout.querySelector('.hd-l'),numEl=readout.querySelector('.hd-num'),nameEl=readout.querySelector('.hd-name');
   var PILLARS=[
     {l:'L1',pct:25,name:'Value Ledger'},
     {l:'L2',pct:15,name:'Talent Premium'},
@@ -742,7 +743,7 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
     [lEl,numEl,nameEl].forEach(function(el){el.classList.remove('on')});
     setTimeout(function(){
       lEl.textContent=PILLARS[i].l;
-      numEl.innerHTML=PILLARS[i].pct+'<span style="font-size:.5em">%</span>';
+      numEl.textContent=PILLARS[i].pct+'%';
       nameEl.textContent=PILLARS[i].name;
       [lEl,numEl,nameEl].forEach(function(el){el.classList.add('on')});
     },260);
