@@ -15,7 +15,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#06051a;--bg2:#0d0b22;--bg3:#13112e;
-  --ink:#6366f1;--violet:#7c3aed;
+  --ink:#6366f1;--violet:#7c3aed;--sky:#38bdf8;
   --white:#f4f3ff;--dim:rgba(244,243,255,.62);--faint:rgba(244,243,255,.36);
   --border:rgba(99,102,241,.1);
   --f:'Plus Jakarta Sans',sans-serif;--fd:'Cormorant Garamond',serif;
@@ -28,6 +28,15 @@ body{background:var(--bg);color:var(--white);font-family:var(--f);overflow-x:hid
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,5,26,.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transform:translateY(-100%);animation:navIn .7s .15s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes navIn{to{transform:translateY(0)}}
+
+/* GRADIENT SHIMMER — used sparingly, two headline moments only */
+.text-shimmer{
+  background:linear-gradient(100deg,var(--white) 36%,var(--sky) 46%,var(--violet) 54%,var(--white) 64%);
+  background-size:320% 100%;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 4s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes shimmer{0%{background-position:100% 0}85%,100%{background-position:0% 0}}
 .n-logo{display:flex;align-items:center;text-decoration:none;cursor:pointer}
 .n-logo img{height:36px;width:auto;display:block}
 .n-links{display:flex;gap:36px;list-style:none}
@@ -46,7 +55,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .cdot{width:5px;height:5px;border-radius:50%;background:var(--ink);animation:blink 2.4s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 .hero-top{font-family:var(--fd);font-size:clamp(32px,4.4vw,58px);font-weight:400;font-style:italic;line-height:1.18;color:var(--white);margin-bottom:4px;opacity:0;animation:up .9s 1.05s cubic-bezier(.22,1,.36,1) forwards}
-.hero-bot{font-family:var(--fd);font-size:clamp(34px,4.8vw,62px);font-weight:600;line-height:1.12;background:linear-gradient(135deg,#f4f3ff 0%,#a5b4fc 55%,#c4b5fd 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0;opacity:0;animation:up .9s 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.hero-bot{font-family:var(--fd);font-size:clamp(34px,4.8vw,62px);font-weight:600;line-height:1.12;background:linear-gradient(100deg,#f4f3ff 36%,var(--sky) 46%,var(--violet) 54%,#f4f3ff 64%);background-size:320% 100%;background-repeat:no-repeat;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0;opacity:0;animation:up .9s 1.15s cubic-bezier(.22,1,.36,1) forwards,shimmer 4s cubic-bezier(.45,0,.55,1) 2.1s infinite}
 .hero-ctas{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;opacity:0;animation:up .8s 1.3s cubic-bezier(.22,1,.36,1) forwards}
 .btn-p{font-family:var(--fc);font-weight:700;font-size:14px;padding:14px 34px;background:linear-gradient(135deg,var(--ink),var(--violet));color:#fff;border:none;border-radius:10px;cursor:pointer;text-decoration:none;box-shadow:0 4px 28px rgba(99,102,241,.4);transition:box-shadow .3s,transform .2s}
 .btn-p:hover{box-shadow:0 8px 52px rgba(99,102,241,.65);transform:translateY(-2px)}
@@ -68,7 +77,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .stats-row{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
 .stat{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .stat.on{opacity:1;transform:translateY(0)}
-.stat-n{font-family:var(--fs);font-weight:700;font-size:52px;background:linear-gradient(135deg,#f4f3ff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px}
+.stat-n{font-family:var(--fs);font-weight:700;font-size:52px;background:linear-gradient(135deg,var(--sky) 0%,#f4f3ff 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px}
 .stat-l{font-family:var(--fm);font-size:10px;letter-spacing:.13em;color:var(--faint);line-height:1.6}
 
 /* PRODUCTS */
