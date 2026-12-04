@@ -46,7 +46,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 /* HERO */
 #hero{position:relative;width:100%;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,#1a1650 0%,#120f3e 30%,#0a082a 55%,var(--bg) 80%)}
 #starfield-virorah{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#globe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(700px,90vw);height:min(700px,90vw);opacity:.92;z-index:2;pointer-events:none}
+#humac-dial{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(620px,88vw);height:min(620px,88vw);z-index:2;pointer-events:none}
+#humac-dial svg{width:100%;height:100%;overflow:visible}
+#humac-dial .hd-track{fill:none;stroke:rgba(99,102,241,.12);stroke-width:9}
+#humac-dial .hd-seg{fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor);opacity:.34;transition:opacity .6s ease,stroke-width .6s ease}
+#humac-dial .hd-seg.active{opacity:1;stroke-width:11}
+#humac-dial .hd-seg.l1{stroke:#6366f1;color:#6366f1}
+#humac-dial .hd-seg.l2{stroke:#818cf8;color:#818cf8}
+#humac-dial .hd-seg.l3{stroke:#a78bfa;color:#a78bfa}
+#humac-dial .hd-seg.l4{stroke:#7c3aed;color:#7c3aed}
+#humac-dial .hd-seg.l5{stroke:#c4b5fd;color:#c4b5fd}
+#humac-dial .hd-eyebrow{position:absolute;top:19%;left:0;right:0;text-align:center;font-family:var(--fm);font-size:9.5px;letter-spacing:.22em;color:var(--faint)}
+#humac-dial .hd-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#humac-dial .hd-l{font-family:var(--fm);font-size:11px;letter-spacing:.16em;color:#b197fc;margin-bottom:6px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+#humac-dial .hd-l.on{opacity:1;transform:translateY(0)}
+#humac-dial .hd-num{font-family:var(--fs);font-weight:700;font-size:clamp(42px,5.6vw,60px);line-height:1;background:linear-gradient(135deg,#f4f3ff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;transition:opacity .3s}
+#humac-dial .hd-num.on{opacity:1}
+#humac-dial .hd-name{font-family:var(--fc);font-size:13px;font-weight:600;letter-spacing:.03em;color:rgba(244,243,255,.72);margin-top:6px;opacity:0;transform:translateY(6px);transition:opacity .3s .05s,transform .3s .05s}
+#humac-dial .hd-name.on{opacity:1;transform:translateY(0)}
 
 .hero-body{position:relative;z-index:10;text-align:center;max-width:760px;padding:0 24px}
 .hero-chip{position:absolute;top:90px;left:0;right:0;width:fit-content;margin:0 auto;z-index:10;display:inline-flex;align-items:center;gap:7px;padding:6px 18px;background:rgba(6,5,26,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(99,102,241,.22);border-radius:100px;font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;opacity:0;animation:up .8s .9s cubic-bezier(.22,1,.36,1) forwards}
@@ -427,7 +444,24 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 
 <section id="hero">
   <canvas id="starfield-virorah"></canvas>
-  <canvas id="globe"></canvas>
+  <div id="humac-dial" aria-hidden="true">
+    <div class="hd-eyebrow">THE HUMAC SCORE</div>
+    <svg viewBox="0 0 400 400">
+      <circle class="hd-track" cx="200" cy="200" r="165"/>
+      <g transform="rotate(-90 200 200)">
+        <circle class="hd-seg l1" cx="200" cy="200" r="165" stroke-dasharray="249 788" stroke-dashoffset="0"/>
+        <circle class="hd-seg l2" cx="200" cy="200" r="165" stroke-dasharray="150 887" stroke-dashoffset="-257"/>
+        <circle class="hd-seg l3" cx="200" cy="200" r="165" stroke-dasharray="299 738" stroke-dashoffset="-415"/>
+        <circle class="hd-seg l4" cx="200" cy="200" r="165" stroke-dasharray="199 838" stroke-dashoffset="-722"/>
+        <circle class="hd-seg l5" cx="200" cy="200" r="165" stroke-dasharray="100 937" stroke-dashoffset="-929"/>
+      </g>
+    </svg>
+    <div class="hd-center">
+      <span class="hd-l">L1</span>
+      <span class="hd-num">25<span style="font-size:.5em">%</span></span>
+      <span class="hd-name">Value Ledger</span>
+    </div>
+  </div>
 
   <div class="hero-chip">
     <span class="cdot"></span>
@@ -688,50 +722,37 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 </footer>
 
 <script>
-// ── GLOBE — exact humacity build ──
+// ── HUMAC SCORE DIAL — hero signature visual, cycles through the 5 pillars ──
 (function(){
-  var canvas=document.getElementById('globe');
-  function getSize(){return Math.min(700,window.innerWidth*.9);}
-  var sz=getSize();canvas.width=sz;canvas.height=sz;
-  var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(55,1,0.1,100);camera.position.set(0,0,3.4);
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
-  renderer.setSize(sz,sz);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setClearColor(0x000000,0);
-  var core=new THREE.Mesh(new THREE.SphereGeometry(.85,80,80),new THREE.MeshStandardMaterial({color:0x0d0b1e,roughness:.2,metalness:.9,emissive:0x1e1b4b,emissiveIntensity:.5}));scene.add(core);
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(.9,32,32),new THREE.MeshBasicMaterial({color:0x6366f1,transparent:true,opacity:.06,side:THREE.BackSide})));
-  var wire=new THREE.Mesh(new THREE.SphereGeometry(.87,24,24),new THREE.MeshBasicMaterial({color:0x7c3aed,wireframe:true,transparent:true,opacity:.09}));scene.add(wire);
-  function makeRing(r,tube,color,opacity,rx,ry,rz){var m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,160),new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:opacity}));m.rotation.set(rx,ry,rz);scene.add(m);return m;}
-  var ring1=makeRing(1.2,.005,0x6366f1,.5,Math.PI*.28,0,0);
-  var ring2=makeRing(1.38,.003,0xa5b4fc,.25,Math.PI*.5,0,Math.PI*.2);
-  var ring3=makeRing(1.55,.002,0x7c3aed,.15,Math.PI*.15,Math.PI*.1,0);
-  var ring4=makeRing(1.0,.004,0xa5b4fc,.3,Math.PI*.7,0,Math.PI*.4);
-  function makeParticles(count,minR,maxR,color,size){var pos=new Float32Array(count*3);for(var i=0;i<count;i++){var phi=Math.acos(-1+(2*i)/count),theta=Math.sqrt(count*Math.PI)*phi+(Math.random()-.5)*.8,r=minR+Math.random()*(maxR-minR);pos[i*3]=r*Math.sin(phi)*Math.cos(theta);pos[i*3+1]=r*Math.sin(phi)*Math.sin(theta);pos[i*3+2]=r*Math.cos(phi);}var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:.7,sizeAttenuation:true}));scene.add(pts);return pts;}
-  var cloud1=makeParticles(600,1.1,1.9,0x7c3aed,.022);
-  var cloud2=makeParticles(200,.92,1.05,0xa5b4fc,.035);
-  var cloud3=makeParticles(80,2.0,2.8,0x6366f1,.015);
-  scene.add(new THREE.AmbientLight(0x050410,4));
-  var mLight=new THREE.PointLight(0x6366f1,4,10);mLight.position.set(2.5,2,2);scene.add(mLight);
-  var gLight=new THREE.PointLight(0xa5b4fc,2,10);gLight.position.set(-2,-1.5,1.5);scene.add(gLight);
-  var bLight=new THREE.PointLight(0x4f46e5,1.5,8);bLight.position.set(0,-2.5,-1);scene.add(bLight);
-  var fLight=new THREE.PointLight(0xc4b5fd,1.2,6);fLight.position.set(-1.5,1.5,2);scene.add(fLight);
-  var mouseX=0,mouseY=0;
-  document.addEventListener('mousemove',function(e){mouseX=(e.clientX/window.innerWidth-.5)*1.2;mouseY=(e.clientY/window.innerHeight-.5)*1.2;});
-  var t=0;
-  function animate(){
-    requestAnimationFrame(animate);t+=.004;
-    core.rotation.y=t*.25;core.rotation.x=Math.sin(t*.15)*.08;
-    wire.rotation.y=t*.4;wire.rotation.x=-t*.15;
-    ring1.rotation.z=t*.35;ring2.rotation.y=t*.28;ring2.rotation.x+=.002;
-    ring3.rotation.z=-t*.2;ring3.rotation.y=t*.15;ring4.rotation.x=t*.3;ring4.rotation.z=-t*.18;
-    cloud1.rotation.y=t*.12;cloud1.rotation.x=Math.sin(t*.08)*.04;
-    cloud2.rotation.y=-t*.18;cloud2.rotation.z=t*.06;cloud3.rotation.y=t*.06;
-    var breath=1+Math.sin(t*.7)*.018;core.scale.setScalar(breath);wire.scale.setScalar(breath*1.01);
-    scene.rotation.x+=(mouseY*.6-scene.rotation.x)*.03;scene.rotation.y+=(mouseX*.6-scene.rotation.y)*.03;
-    mLight.intensity=3.5+Math.sin(t*1.1)*.8;gLight.intensity=1.8+Math.cos(t*.9)*.5;
-    renderer.render(scene,camera);
+  var dial=document.getElementById('humac-dial');
+  var hero=document.getElementById('hero');
+  if(!dial||!hero)return;
+  var segs=[].slice.call(dial.querySelectorAll('.hd-seg'));
+  var lEl=dial.querySelector('.hd-l'),numEl=dial.querySelector('.hd-num'),nameEl=dial.querySelector('.hd-name');
+  var PILLARS=[
+    {l:'L1',pct:25,name:'Value Ledger'},
+    {l:'L2',pct:15,name:'Talent Premium'},
+    {l:'L3',pct:30,name:'Org Vitals'},
+    {l:'L4',pct:20,name:'Human P&L'},
+    {l:'L5',pct:10,name:'Human Balance Sheet'}
+  ];
+  var idx=0,intervalId=null,LOOP_DELAY=3800;
+  function setActive(i){
+    segs.forEach(function(s,si){s.classList.toggle('active',si===i)});
+    [lEl,numEl,nameEl].forEach(function(el){el.classList.remove('on')});
+    setTimeout(function(){
+      lEl.textContent=PILLARS[i].l;
+      numEl.innerHTML=PILLARS[i].pct+'<span style="font-size:.5em">%</span>';
+      nameEl.textContent=PILLARS[i].name;
+      [lEl,numEl,nameEl].forEach(function(el){el.classList.add('on')});
+    },260);
+    idx=i;
   }
-  animate();
-  window.addEventListener('resize',function(){var s=getSize();canvas.style.width=s+'px';canvas.style.height=s+'px';renderer.setSize(s,s);});
+  function startLoop(){stopLoop();intervalId=setInterval(function(){setActive((idx+1)%PILLARS.length)},LOOP_DELAY)}
+  function stopLoop(){if(intervalId){clearInterval(intervalId);intervalId=null}}
+  setActive(0);
+  var hIO=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)startLoop();else stopLoop()})},{threshold:.3});
+  hIO.observe(hero);
 })();
 
 // ── STARFIELD — humacity build + merged HR/Humacity symbols ──
