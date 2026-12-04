@@ -248,12 +248,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .about-hl{font-family:var(--fd);font-size:clamp(30px,3.4vw,50px);font-weight:400;line-height:1.28;color:var(--white);margin-bottom:40px;opacity:0;transform:translateX(-28px);transition:opacity .8s,transform .8s}
 .about-hl.on{opacity:1;transform:translateX(0)}
 .about-hl strong{background:linear-gradient(135deg,#a5b4fc,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.qcard{background:rgba(99,102,241,.04);border:1px solid var(--border);border-radius:14px;padding:26px 30px;opacity:0;transform:translateX(-18px);transition:opacity .8s .18s,transform .8s .18s;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.qcard .q-name{color:var(--white)}
-.qcard .q-text{color:var(--dim)}
+.qcard{background:linear-gradient(160deg,#ffffff,#eef0ff);border:1px solid rgba(99,102,241,.14);border-radius:14px;padding:26px 30px;opacity:0;transform:translateX(-18px);transition:opacity .8s .18s,transform .8s .18s;box-shadow:0 24px 60px rgba(13,11,34,.35)}
+.qcard .q-text{color:#423d6b}
 .qcard.on{opacity:1;transform:translateX(0)}
-.q-name{font-family:var(--fc);font-size:14px;font-weight:700;color:var(--white);margin-bottom:2px}
-.q-role{font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:#a5b4fc;margin-bottom:14px}
+.q-name{font-family:var(--fc);font-size:16px;font-weight:700;margin-bottom:2px}
+.q-role{font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:#6366f1;margin-bottom:14px}
 .q-text{font-size:14px;line-height:1.75;color:var(--dim);font-style:italic}
 .about-facts{display:grid;gap:0;opacity:0;transform:translateX(28px);transition:opacity .8s .14s,transform .8s .14s}
 .about-facts.on{opacity:1;transform:translateX(0)}
@@ -309,7 +308,22 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
   .vdash-grid .stat:nth-child(1),.vdash-grid .stat:nth-child(2){border-top:none;padding-top:0}
   .vdash-split{grid-template-columns:1fr;gap:38px}
   .vbar-row{grid-template-columns:110px 1fr 34px}
+  .phil-card{padding:30px 24px}
+  .suite-note-card{padding:26px 22px;margin-top:40px}
+  .humac-tag-card{padding:18px 22px}
 }
+
+/* WHITE CARD EXPERIMENT — placed late in cascade so it wins over section defaults */
+.wcard{background:linear-gradient(160deg,#ffffff,#eef0ff);border:1px solid rgba(99,102,241,.14);border-radius:16px;box-shadow:0 24px 60px rgba(13,11,34,.4)}
+.gloss-text{background:linear-gradient(110deg,#2a2558 15%,#6366f1 35%,#c4b5fd 50%,#6366f1 65%,#2a2558 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:glossSweep 4.5s linear infinite}
+@keyframes glossSweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.phil-card{padding:48px 56px;margin-bottom:36px}
+.phil-card .phil-body{color:#423d6b}
+.humac-tag-card{display:inline-block;padding:22px 38px;margin:0 auto 24px}
+.humac-tag-card .humac-tagline{margin-bottom:0}
+.suite-note-card{max-width:620px;margin:56px auto 0;padding:34px 40px;text-align:center}
+.suite-note-h{font-family:var(--fc);font-size:19px;font-weight:700;margin-bottom:10px}
+.suite-note-b{font-family:var(--f);font-size:14px;line-height:1.7;color:#423d6b}
 
 /* JARVIS EFFECTS */
 .hud-br{position:absolute;width:28px;height:28px;border:1.5px solid rgba(99,102,241,0);pointer-events:none;z-index:2;opacity:0;transition:border-color .5s,opacity .5s}
@@ -619,6 +633,10 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
     <div class="tree-mobile-branch"><b style="color:#a5b4fc">Vantage · HR Intelligence</b><div class="leaves"><span class="chip chip-i">Employee Case Advisor</span><span class="chip chip-i">Legal Guidance</span><span class="chip chip-i">ARIA Intelligence</span></div></div>
     <div class="tree-mobile-branch"><b style="color:#c4b5fd">PMS · Performance</b><div class="leaves"><span class="chip chip-v">FORGE Engine</span><span class="chip chip-v">3D Talent Galaxy</span><span class="chip chip-v">9-Box Intelligence</span></div></div>
   </div>
+  <div class="wcard suite-note-card">
+    <p class="suite-note-h gloss-text">One company. Not two vendors.</p>
+    <p class="suite-note-b">Vantage and PMS share one data layer, one login, and one support line — built as a single system from day one, not stitched together after an acquisition.</p>
+  </div>
 </section>
 
 <section id="vantage-scrub">
@@ -676,7 +694,9 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
     <div class="arc-item"><div class="arc-wrap"><svg class="arc-svg" viewBox="0 0 120 120"><defs><filter id="g5"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle class="arc-track" cx="60" cy="60" r="52"/><circle class="arc-fill l5" cx="60" cy="60" r="52" style="stroke-dasharray:327;stroke-dashoffset:327" data-offset="294" filter="url(#g5)"/></svg><div class="arc-center"><span class="arc-pct-num" data-arc-t="10">0</span><span class="arc-pct-sym">%</span></div></div><div class="arc-l">L5</div><div class="arc-name">Human Balance Sheet</div><div class="arc-desc">Human assets, liabilities. Net Human Worth.</div></div>
   </div>
   <div class="humac-footer">
-    <p class="humac-tagline">Human capital has always had a number. Now you can see it.</p>
+    <div class="wcard humac-tag-card">
+      <p class="humac-tagline gloss-text">Human capital has always had a number. Now you can see it.</p>
+    </div>
     <a href="https://humacity.com" target="_blank" class="humac-link">Explore the full Humacity framework →</a>
   </div>
 </section>
@@ -688,8 +708,10 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
   <div class="hud-tag" style="bottom:20px;right:70px">VIRORAH.CORE</div>
   <div class="scan-h" id="scan-phil"></div>
   <div class="phil-wrap">
-    <p class="phil-q wipe-reveal">"Every people decision has a financial dimension."</p>
-    <p class="phil-body">Humacity is the operating framework that powers every Virorah product. It holds that HR is not a support function — it is a P&amp;L operator. Every hire, every case, every culture decision carries a measurable financial signal. Humacity names it. Humac measures it.</p>
+    <div class="wcard phil-card">
+      <p class="phil-q gloss-text wipe-reveal">"Every people decision has a financial dimension."</p>
+      <p class="phil-body">Humacity is the operating framework that powers every Virorah product. It holds that HR is not a support function — it is a P&amp;L operator. Every hire, every case, every culture decision carries a measurable financial signal. Humacity names it. Humac measures it.</p>
+    </div>
     <a href="https://humacity.com" target="_blank" class="btn-p jarvis-btn" style="display:inline-flex;margin:0 auto">Read the Humacity philosophy →</a>
   </div>
 </section>
@@ -724,7 +746,7 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
         <p class="about-hl">Built because the gap between what professionals know and what the boardroom values was <strong>too expensive to leave unfilled.</strong></p>
       </div>
       <div class="qcard border-draw">
-        <div class="q-name">Kumar Vivek</div>
+        <div class="q-name gloss-text">Kumar Vivek</div>
         <div class="q-role">Founder, Virorah</div>
         <div class="q-text">"I spent years watching professionals with extraordinary expertise get ignored in budget conversations because they couldn't put a number on what they knew. That is a product problem. So I built the product."</div>
       </div>
