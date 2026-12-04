@@ -325,6 +325,35 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 .suite-note-h{font-family:var(--fc);font-size:19px;font-weight:700;margin-bottom:10px}
 .suite-note-b{font-family:var(--f);font-size:14px;line-height:1.7;color:#423d6b}
 
+/* WHITE BAND EXPERIMENT — full section backgrounds, not just floating cards */
+#stats,#suite-tree,#philosophy{position:relative;border-top:1px solid rgba(99,102,241,.16);border-bottom:1px solid rgba(99,102,241,.16)}
+#stats::before,#suite-tree::before,#philosophy::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100%;background:linear-gradient(160deg,#ffffff,#eef0ff);z-index:-1}
+
+/* #stats — drop the floating dashboard card, content sits directly on the band */
+#stats .vdash-card{background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+#stats .vdash-eyebrow,#stats .vdash-sub,#stats .stat-l,#stats .vbar-n{color:#6b6594}
+#stats .vdash-pill{color:#423d6b;border-color:rgba(99,102,241,.2)}
+#stats .vdash-grid{border-top-color:rgba(99,102,241,.16);border-bottom-color:rgba(99,102,241,.16)}
+#stats .vdash-grid .stat{border-left-color:rgba(99,102,241,.16)}
+#stats .stat-n{background:linear-gradient(135deg,#4338ca 0%,#6366f1 45%,#2a2558 100%);-webkit-background-clip:text;background-clip:text}
+#stats .vbar-l,#stats .vlist-row{color:#423d6b}
+#stats .vbar-track{background:rgba(99,102,241,.1)}
+#stats .vlist-row{border-bottom-color:rgba(99,102,241,.1)}
+
+/* #suite-tree — recolor the org chart for the white band */
+#suite-tree .sec-title{color:#2a2558}
+#suite-tree .sec-title em{color:#6d28d9}
+#suite-tree .wcard{background:none;border:none;box-shadow:none;border-radius:0;padding:0}
+#suite-tree .tree-node{background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.22)}
+#suite-tree .tree-node.root{color:#2a2558}
+#suite-tree .tree-node.mid-i{color:#4338ca}
+#suite-tree .tree-node.mid-v{color:#6d28d9}
+#suite-tree .tree-node.leaf{color:#423d6b}
+#suite-tree .tree-mobile-branch{border-color:rgba(99,102,241,.2)}
+
+/* #philosophy — drop the card chrome, text sits directly on the band */
+#philosophy .wcard{background:none;border:none;box-shadow:none;border-radius:0;padding:0}
+
 /* JARVIS EFFECTS */
 .hud-br{position:absolute;width:28px;height:28px;border:1.5px solid rgba(99,102,241,0);pointer-events:none;z-index:2;opacity:0;transition:border-color .5s,opacity .5s}
 .hud-br.tl{top:28px;left:28px;border-right:none;border-bottom:none}
@@ -630,8 +659,8 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
     <div class="tree-node leaf" style="left:920px;top:280px;width:150px;height:44px">9-Box Intelligence</div>
   </div>
   <div class="tree-mobile-list">
-    <div class="tree-mobile-branch"><b style="color:#a5b4fc">Vantage · HR Intelligence</b><div class="leaves"><span class="chip chip-i">Employee Case Advisor</span><span class="chip chip-i">Legal Guidance</span><span class="chip chip-i">ARIA Intelligence</span></div></div>
-    <div class="tree-mobile-branch"><b style="color:#c4b5fd">PMS · Performance</b><div class="leaves"><span class="chip chip-v">FORGE Engine</span><span class="chip chip-v">3D Talent Galaxy</span><span class="chip chip-v">9-Box Intelligence</span></div></div>
+    <div class="tree-mobile-branch"><b style="color:#4338ca">Vantage · HR Intelligence</b><div class="leaves"><span class="chip chip-i">Employee Case Advisor</span><span class="chip chip-i">Legal Guidance</span><span class="chip chip-i">ARIA Intelligence</span></div></div>
+    <div class="tree-mobile-branch"><b style="color:#6d28d9">PMS · Performance</b><div class="leaves"><span class="chip chip-v">FORGE Engine</span><span class="chip chip-v">3D Talent Galaxy</span><span class="chip chip-v">9-Box Intelligence</span></div></div>
   </div>
   <div class="wcard suite-note-card">
     <p class="suite-note-h gloss-text">One company. Not two vendors.</p>
