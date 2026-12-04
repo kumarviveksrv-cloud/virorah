@@ -79,14 +79,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .scroll-wire{width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.5));animation:breathe 2s infinite;margin:0 auto}
 @keyframes breathe{0%,100%{opacity:.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
 
-/* STATS */
-#stats{padding:110px 48px;background:linear-gradient(180deg,#faf9ff 0%,#f3f1fc 100%);border-top:1px solid #e8e5fb;border-bottom:1px solid #e8e5fb}
-#stats .stat-n{background:linear-gradient(135deg,var(--sky) 0%,#1a1730 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-#stats .stat-l{color:#6b6690}
-.stats-row{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+/* STATS / LIVE READ DASHBOARD CARD */
+#stats{padding:140px 48px;background:var(--bg)}
+.vdash-wrap{max-width:1040px;margin:0 auto}
+.vdash-card{border:1px solid var(--border);border-radius:18px;background:rgba(99,102,241,.03);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:44px 48px 50px;box-shadow:0 0 70px rgba(99,102,241,.07)}
+.vdash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px;flex-wrap:wrap;gap:14px}
+.vdash-eyebrow{font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;color:var(--faint)}
+.vdash-pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--fc);font-size:12px;font-weight:600;color:var(--dim);border:1px solid var(--border);border-radius:100px;padding:6px 14px}
+.vdash-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.7)}
+.vdash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:34px 0;margin-bottom:40px}
+.vdash-grid .stat{border-left:1px solid var(--border);padding:0 26px}
+.vdash-grid .stat:first-child{border-left:none;padding-left:4px}
+.vdash-split{display:grid;grid-template-columns:1.3fr 1fr;gap:52px}
+.vdash-sub{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;color:var(--faint);margin-bottom:20px}
+.vbar-row{display:grid;grid-template-columns:150px 1fr 38px;align-items:center;gap:12px;margin-bottom:14px}
+.vbar-l{font-family:var(--fc);font-size:12px;color:var(--dim)}
+.vbar-track{height:5px;border-radius:3px;background:rgba(244,243,255,.06);overflow:hidden}
+.vbar-fill{height:100%;border-radius:3px;width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.vbar-n{font-family:var(--fm);font-size:11px;color:var(--faint);text-align:right}
+.vlist-row{display:flex;align-items:center;gap:10px;font-family:var(--fc);font-size:13px;color:rgba(228,231,237,.88);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.vlist-row:last-child{border-bottom:none}
+.vlist-dot{width:5px;height:5px;border-radius:50%;background:#6366f1;flex-shrink:0}
+.vlist-tag{margin-left:auto;font-family:var(--fm);font-size:9.5px;letter-spacing:.1em;color:#4ade80}
 .stat{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .stat.on{opacity:1;transform:translateY(0)}
-.stat-n{font-family:var(--fs);font-weight:700;font-size:clamp(48px,5.6vw,68px);background:linear-gradient(135deg,var(--sky) 0%,#f4f3ff 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px}
+.stat-n{font-family:var(--fs);font-weight:700;font-size:clamp(34px,3.4vw,44px);background:linear-gradient(135deg,var(--sky) 0%,#f4f3ff 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px}
 .stat-l{font-family:var(--fm);font-size:10px;letter-spacing:.13em;color:var(--faint);line-height:1.6}
 
 /* PRODUCTS */
@@ -285,6 +302,13 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
   .vtree{padding:44px 18px 36px;gap:30px}
   .vtree-cap{font-size:15px;padding:12px 20px}
   .vtree-out{font-size:13.5px;padding:15px 20px}
+  #stats{padding:90px 20px}
+  .vdash-card{padding:30px 22px 34px}
+  .vdash-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}
+  .vdash-grid .stat{border-left:none;padding:0 0 0 2px;border-top:1px solid var(--border);padding-top:20px}
+  .vdash-grid .stat:nth-child(1),.vdash-grid .stat:nth-child(2){border-top:none;padding-top:0}
+  .vdash-split{grid-template-columns:1fr;gap:38px}
+  .vbar-row{grid-template-columns:110px 1fr 34px}
 }
 
 /* JARVIS EFFECTS */
@@ -472,11 +496,37 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 </section>
 
 <section id="stats">
-  <div class="stats-row">
-    <div class="stat"><div class="stat-n" data-t="6">0</div><div class="stat-l">HR intelligence<br>tools in Vantage</div></div>
-    <div class="stat" style="transition-delay:.08s"><div class="stat-n" data-t="7">0</div><div class="stat-l">Day free trial<br>on Vantage</div></div>
-    <div class="stat" style="transition-delay:.16s"><div class="stat-n" data-t="16">0</div><div class="stat-l">PMS calculators<br>built and live</div></div>
-    <div class="stat" style="transition-delay:.24s"><div class="stat-n" data-t="5">0</div><div class="stat-l">Humac pillars<br>measured</div></div>
+  <div class="vdash-wrap">
+    <div class="vdash-card" id="vdash-card">
+      <div class="vdash-head">
+        <span class="vdash-eyebrow">VANTAGE · LIVE READ</span>
+        <span class="vdash-pill"><span class="vdash-dot"></span>In production</span>
+      </div>
+      <div class="vdash-grid">
+        <div class="stat"><div class="stat-n" data-t="6">0</div><div class="stat-l">HR intelligence<br>tools in Vantage</div></div>
+        <div class="stat" style="transition-delay:.08s"><div class="stat-n" data-t="7">0</div><div class="stat-l">Day free trial<br>on Vantage</div></div>
+        <div class="stat" style="transition-delay:.16s"><div class="stat-n" data-t="16">0</div><div class="stat-l">PMS calculators<br>built and live</div></div>
+        <div class="stat" style="transition-delay:.24s"><div class="stat-n" data-t="5">0</div><div class="stat-l">Humac pillars<br>measured</div></div>
+      </div>
+      <div class="vdash-split">
+        <div class="vdash-bars">
+          <div class="vdash-sub">HUMAC SCORE · PILLAR WEIGHTS</div>
+          <div class="vbar-row"><span class="vbar-l">L1 Value Ledger</span><div class="vbar-track"><div class="vbar-fill" data-w="25" style="background:#6366f1"></div></div><span class="vbar-n">25%</span></div>
+          <div class="vbar-row"><span class="vbar-l">L2 Talent Premium</span><div class="vbar-track"><div class="vbar-fill" data-w="15" style="background:#818cf8"></div></div><span class="vbar-n">15%</span></div>
+          <div class="vbar-row"><span class="vbar-l">L3 Org Vitals</span><div class="vbar-track"><div class="vbar-fill" data-w="30" style="background:#a78bfa"></div></div><span class="vbar-n">30%</span></div>
+          <div class="vbar-row"><span class="vbar-l">L4 Human P&amp;L</span><div class="vbar-track"><div class="vbar-fill" data-w="20" style="background:#7c3aed"></div></div><span class="vbar-n">20%</span></div>
+          <div class="vbar-row"><span class="vbar-l">L5 Balance Sheet</span><div class="vbar-track"><div class="vbar-fill" data-w="10" style="background:#c4b5fd"></div></div><span class="vbar-n">10%</span></div>
+        </div>
+        <div class="vdash-list">
+          <div class="vdash-sub">WHAT VANTAGE COVERS</div>
+          <div class="vlist-row"><span class="vlist-dot"></span>Employee Case Advisor<span class="vlist-tag">LIVE</span></div>
+          <div class="vlist-row"><span class="vlist-dot"></span>Legal Guidance<span class="vlist-tag">LIVE</span></div>
+          <div class="vlist-row"><span class="vlist-dot"></span>ARIA Intelligence<span class="vlist-tag">LIVE</span></div>
+          <div class="vlist-row"><span class="vlist-dot"></span>Policy Advisor<span class="vlist-tag">LIVE</span></div>
+          <div class="vlist-row"><span class="vlist-dot"></span>Financial Exposure<span class="vlist-tag">LIVE</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1052,6 +1102,15 @@ var treeWrap=document.getElementById('tree-wrap');if(treeWrap)treeIO.observe(tre
 // ── STAT COUNTER ──
 var sIO=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var n=x.target.querySelector('.stat-n'),tgt=parseInt(n.dataset.t),s=null;(function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1700,1),ev=1-Math.pow(1-p,3);n.textContent=Math.round(ev*tgt);if(p<1)requestAnimationFrame(step);else n.textContent=tgt;})(performance.now());sIO.unobserve(x.target)}})},{threshold:.5});
 document.querySelectorAll('.stat').forEach(function(el){sIO.observe(el)});
+
+var vdashCard=document.getElementById('vdash-card');
+if(vdashCard){
+  var vIO2=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
+    x.target.querySelectorAll('.vbar-fill').forEach(function(f){f.style.width=f.dataset.w+'%'});
+    vIO2.unobserve(x.target);
+  }})},{threshold:.35});
+  vIO2.observe(vdashCard);
+}
 
 // ── MANIFESTO ──
 var mIO=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('.ml,.mf').forEach(function(l,i){setTimeout(function(){l.classList.add('on')},i*185)});mIO.unobserve(x.target)}})},{threshold:.16});
