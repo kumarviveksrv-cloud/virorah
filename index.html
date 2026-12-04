@@ -12,10 +12,10 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#06051a;--bg2:#0d0b22;--bg3:#13112e;
+  --bg:#100f36;--bg2:#1a1848;--bg3:#232060;
   --ink:#6366f1;--violet:#7c3aed;--sky:#38bdf8;
   --white:#f4f3ff;--dim:rgba(244,243,255,.62);--faint:rgba(244,243,255,.36);
-  --border:rgba(99,102,241,.1);
+  --border:rgba(129,140,248,.16);
   --f:'Plus Jakarta Sans',sans-serif;--fd:'Cormorant Garamond',serif;
   --fs:'Space Grotesk',sans-serif;--fc:'Bricolage Grotesque',sans-serif;
   --fm:'JetBrains Mono',monospace;
@@ -44,7 +44,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .n-cta:hover{box-shadow:0 8px 40px rgba(99,102,241,.55);transform:translateY(-1px)}
 
 /* HERO */
-#hero{position:relative;width:100%;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,#1a1650 0%,#120f3e 30%,#0a082a 55%,var(--bg) 80%)}
+#hero{position:relative;width:100%;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,#352d82 0%,#271f66 30%,#1a1648 55%,var(--bg) 80%)}
 #starfield-virorah{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #humac-dial{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(700px,92vw);height:min(700px,92vw);z-index:2;pointer-events:none}
 #humac-dial-canvas{width:100%;height:100%;display:block}
@@ -223,7 +223,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .humac-link:hover{color:var(--white);gap:14px}
 
 /* PHILOSOPHY */
-#philosophy{padding:160px 48px}
+#philosophy{padding:160px 48px;background:var(--bg2)}
 .phil-wrap{max-width:800px;margin:0 auto;text-align:center}
 .phil-q{font-family:var(--fd);font-size:clamp(34px,4.2vw,58px);font-style:italic;font-weight:400;line-height:1.26;color:var(--white);margin-bottom:36px;opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
 .phil-q.on{opacity:1;transform:translateY(0)}
@@ -265,7 +265,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 .fact-v a:hover{color:var(--white)}
 
 /* CTA */
-#cta{padding:160px 48px;text-align:center;position:relative;overflow:hidden}
+#cta{padding:160px 48px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,var(--bg3) 100%)}
 #cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(99,102,241,.07) 0%,transparent 68%);pointer-events:none}
 .cta-inner{position:relative;z-index:1}
 .cta-h1{font-family:var(--fd);font-size:clamp(40px,5.8vw,82px);font-style:italic;font-weight:300;color:rgba(244,243,255,.55);margin-bottom:8px;opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
@@ -417,7 +417,8 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 .badge-flagship{background:rgba(99,102,241,.12);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
 
 /* SUITE TREE — self-drawing hierarchy diagram (#2) */
-#suite-tree{padding:140px 48px;max-width:1240px;margin:0 auto}
+#suite-tree{padding:140px 48px;max-width:1240px;margin:0 auto;position:relative}
+#suite-tree::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100%;background:var(--bg2);z-index:-1}
 .tree-wrap{position:relative;max-width:1100px;margin:0 auto;height:340px}
 .tree-node{position:absolute;opacity:0;transform:scale(.86);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);background:rgba(99,102,241,.05);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--fc);padding:0 14px}
 .tree-node.on{opacity:1;transform:scale(1)}
