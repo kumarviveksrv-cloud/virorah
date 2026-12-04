@@ -9,8 +9,6 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css"/>
 <script src="/vendor/three.r128.min.js"></script>
-<script src="/vendor/gsap.min.js"></script>
-<script src="/vendor/ScrollTrigger.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -395,8 +393,9 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 .tree-mobile-branch b{font-family:var(--fc);font-size:14px}
 .tree-mobile-branch .leaves{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
 
-/* VANTAGE SCRUB — real GSAP ScrollTrigger pin+scrub panel (#3) */
-#vantage-scrub-inner{height:100vh;display:flex;align-items:center;justify-content:center;padding:0 48px}
+/* VANTAGE SCRUB — capability loop panel (#3) */
+#vantage-scrub{padding:120px 48px}
+#vantage-scrub-inner{display:flex;align-items:center;justify-content:center;padding:0}
 .vscrub-panel{display:flex;gap:0;background:rgba(99,102,241,.03);border:1px solid var(--border);border-radius:18px;overflow:hidden;min-height:320px}
 .vscrub-track{width:4px;background:rgba(99,102,241,.08);position:relative;flex-shrink:0}
 .vscrub-bar{position:absolute;bottom:0;left:0;width:100%;height:0%;background:linear-gradient(180deg,var(--ink),var(--violet))}
@@ -893,29 +892,24 @@ var hs=document.querySelector('#humac');if(hs)arcIO.observe(hs);
 var treeIO=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var wrap=entry.target;var nodes=wrap.querySelectorAll('.tree-node');var lines=wrap.querySelectorAll('.tree-line');nodes[0].classList.add('on');setTimeout(function(){lines[0].classList.add('on');lines[1].classList.add('on');},200);setTimeout(function(){nodes[1].classList.add('on');nodes[2].classList.add('on');},500);setTimeout(function(){for(var i=2;i<8;i++)lines[i].classList.add('on');},750);setTimeout(function(){for(var i=3;i<9;i++)nodes[i].classList.add('on');},1050);treeIO.disconnect();}})},{threshold:.25});
 var treeWrap=document.getElementById('tree-wrap');if(treeWrap)treeIO.observe(treeWrap);
 
-// ── VANTAGE SCRUB (real GSAP ScrollTrigger pin + scrub) ──
-if(window.gsap&&window.ScrollTrigger){
-  gsap.registerPlugin(ScrollTrigger);
-  (function(){
-    var section=document.getElementById('vantage-scrub');
-    var caps=document.querySelectorAll('.vantage-cap');
-    var bar=document.getElementById('vscrub-bar');
-    if(!section||!caps.length)return;
-    ScrollTrigger.create({
-      trigger:section,
-      start:'top top',
-      end:'+='+(caps.length*420),
-      pin:'#vantage-scrub-inner',
-      scrub:.6,
-      onUpdate:function(self){
-        var p=self.progress;
-        if(bar)bar.style.height=(p*100)+'%';
-        var idx=Math.min(caps.length-1,Math.floor(p*caps.length));
-        caps.forEach(function(cap,i){cap.classList.toggle('active',i===idx)});
-      }
-    });
-  })();
-}
+// ── VANTAGE CAPABILITY LOOP (timer-driven, pauses offscreen, replays on re-entry) ──
+(function(){
+  var section=document.getElementById('vantage-scrub');
+  var caps=document.querySelectorAll('.vantage-cap');
+  var bar=document.getElementById('vscrub-bar');
+  if(!section||!caps.length)return;
+  var activeIndex=0,intervalId=null,userInteracted=false,LOOP_DELAY=4000;
+  function setActive(idx){
+    caps.forEach(function(cap,i){cap.classList.toggle('active',i===idx)});
+    if(bar)bar.style.height=((idx+1)/caps.length*100)+'%';
+    activeIndex=idx;
+  }
+  function startLoop(){stopLoop();intervalId=setInterval(function(){setActive((activeIndex+1)%caps.length)},LOOP_DELAY)}
+  function stopLoop(){if(intervalId){clearInterval(intervalId);intervalId=null}}
+  caps.forEach(function(cap,i){cap.addEventListener('click',function(){userInteracted=true;stopLoop();setActive(i)})});
+  var vIO=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting&&!userInteracted)startLoop();else stopLoop()})},{threshold:.4});
+  vIO.observe(section);
+})();
 
 // ── STAT COUNTER ──
 var sIO=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var n=x.target.querySelector('.stat-n'),tgt=parseInt(n.dataset.t),s=null;(function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1700,1),ev=1-Math.pow(1-p,3);n.textContent=Math.round(ev*tgt);if(p<1)requestAnimationFrame(step);else n.textContent=tgt;})(performance.now());sIO.unobserve(x.target)}})},{threshold:.5});
