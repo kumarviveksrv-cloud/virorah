@@ -326,30 +326,30 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 .suite-note-b{font-family:var(--f);font-size:14px;line-height:1.7;color:#423d6b}
 
 /* WHITE BAND EXPERIMENT — full section backgrounds, not just floating cards */
-#stats,#suite-tree,#philosophy{position:relative;z-index:0;border-top:1px solid rgba(99,102,241,.16);border-bottom:1px solid rgba(99,102,241,.16)}
+#stats,#suite-tree,#philosophy{position:relative;z-index:0;border-top:1px solid rgba(99,102,241,.22);border-bottom:1px solid rgba(99,102,241,.22)}
 #stats::before,#suite-tree::before,#philosophy::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100%;background:linear-gradient(160deg,#ffffff,#eef0ff);z-index:-1}
 
 /* #stats — drop the floating dashboard card, content sits directly on the band */
 #stats .vdash-card{background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
-#stats .vdash-eyebrow,#stats .vdash-sub,#stats .stat-l,#stats .vbar-n{color:#6b6594}
-#stats .vdash-pill{color:#423d6b;border-color:rgba(99,102,241,.2)}
-#stats .vdash-grid{border-top-color:rgba(99,102,241,.16);border-bottom-color:rgba(99,102,241,.16)}
-#stats .vdash-grid .stat{border-left-color:rgba(99,102,241,.16)}
+#stats .vdash-eyebrow,#stats .vdash-sub,#stats .stat-l,#stats .vbar-n{color:#4f4876}
+#stats .vdash-pill{color:#423d6b;border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.06)}
+#stats .vdash-grid{border-top-color:rgba(99,102,241,.3);border-bottom-color:rgba(99,102,241,.3)}
+#stats .vdash-grid .stat{border-left-color:rgba(99,102,241,.3)}
 #stats .stat-n{background:linear-gradient(135deg,#4338ca 0%,#6366f1 45%,#2a2558 100%);-webkit-background-clip:text;background-clip:text}
 #stats .vbar-l,#stats .vlist-row{color:#423d6b}
-#stats .vbar-track{background:rgba(99,102,241,.1)}
-#stats .vlist-row{border-bottom-color:rgba(99,102,241,.1)}
+#stats .vbar-track{background:rgba(99,102,241,.18)}
+#stats .vlist-row{border-bottom-color:rgba(99,102,241,.2)}
 
 /* #suite-tree — recolor the org chart for the white band */
 #suite-tree .sec-title{color:#2a2558}
 #suite-tree .sec-title em{color:#6d28d9}
 #suite-tree .wcard{background:none;border:none;box-shadow:none;border-radius:0;padding:0}
-#suite-tree .tree-node{background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.22)}
-#suite-tree .tree-node.root{color:#2a2558}
+#suite-tree .tree-node{background:rgba(99,102,241,.07);border-color:rgba(99,102,241,.4)}
+#suite-tree .tree-node.root{color:#2a2558;border-color:rgba(99,102,241,.55)}
 #suite-tree .tree-node.mid-i{color:#4338ca}
 #suite-tree .tree-node.mid-v{color:#6d28d9}
 #suite-tree .tree-node.leaf{color:#423d6b}
-#suite-tree .tree-mobile-branch{border-color:rgba(99,102,241,.2)}
+#suite-tree .tree-mobile-branch{border-color:rgba(99,102,241,.4)}
 
 /* #philosophy — drop the card chrome, text sits directly on the band */
 #philosophy .wcard{background:none;border:none;box-shadow:none;border-radius:0;padding:0}
