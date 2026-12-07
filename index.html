@@ -61,6 +61,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;padding:0 48px;d
 
 /* HERO */
 #hero{position:relative;width:100%;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,#0d0b28 0%,#0a0821 30%,#07051c 55%,var(--bg) 80%)}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px circle at var(--mx,50%) var(--my,42%),rgba(99,102,241,.16),rgba(139,92,246,.07) 42%,transparent 70%);opacity:0;transition:opacity .6s ease}
+.hero-glow.on{opacity:1}
+@media (hover:none){.hero-glow{display:none}}
 #starfield-virorah{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #humac-dial{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(700px,92vw);height:min(700px,92vw);z-index:2;pointer-events:none}
 #humac-dial-canvas{width:100%;height:100%;display:block}
@@ -533,6 +536,7 @@ footer{padding:44px 48px;border-top:1px solid var(--border);background:var(--bg)
 
 <main>
 <section id="hero">
+  <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
   <canvas id="starfield-virorah"></canvas>
   <div id="humac-dial" aria-hidden="true">
     <div class="hd-eyebrow">THE HUMAC SCORE</div>
@@ -1284,6 +1288,28 @@ var aboutIO=new IntersectionObserver(function(entries){
 },{threshold:.15});
 var aboutSec=document.querySelector('#about');
 if(aboutSec)aboutIO.observe(aboutSec);
+
+// ── Cursor-reactive hero glow ──
+(function(){
+  var hero=document.querySelector('#hero');
+  var glow=document.querySelector('#hero-glow');
+  if(!hero||!glow)return;
+  if(window.matchMedia&&(window.matchMedia('(hover:none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var raf=null,mx=50,my=42;
+  function apply(){
+    glow.style.setProperty('--mx',mx+'%');
+    glow.style.setProperty('--my',my+'%');
+    raf=null;
+  }
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    mx=((e.clientX-r.left)/r.width*100).toFixed(2);
+    my=((e.clientY-r.top)/r.height*100).toFixed(2);
+    if(!raf)raf=requestAnimationFrame(apply);
+    glow.classList.add('on');
+  });
+  hero.addEventListener('mouseleave',function(){glow.classList.remove('on');});
+})();
 </script>
 </body>
 </html>
